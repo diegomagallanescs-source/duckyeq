@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>DuckyEQ — The Emotional Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- ═══════════════════════════════════════
+       ONBOARDING OVERLAY
+       ═══════════════════════════════════════ -->
+  <div class="onboarding-overlay" id="onboarding">
+
+    <div class="onboarding-slide active" data-slide="0">
+      <div class="slide-icon">🧠</div>
+      <div class="slide-tag">The Science</div>
+      <div class="slide-title">Your Brain Is Wired for <span>Emotions</span></div>
+      <div class="slide-desc">Emotions are the root of all human behavior. Your brain processes emotions faster than thoughts — that's why you react before you think.</div>
+    </div>
+
+    <div class="onboarding-slide" data-slide="1">
+      <div class="slide-icon">📊</div>
+      <div class="slide-tag">The Data</div>
+      <div class="slide-title">IQ Is <span>Not Enough</span></div>
+      <div class="slide-desc">90%+ of high performers score high in EQ. Emotional intelligence determines how well you handle stress, your relationships, and your decisions.</div>
+      <div class="slide-stat-row">
+        <div class="slide-stat">
+          <div class="num">90%</div>
+          <div class="label">High Performers</div>
+        </div>
+        <div class="slide-stat">
+          <div class="num">5×</div>
+          <div class="label">Faster Than Thoughts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboarding-slide" data-slide="2">
+      <div class="slide-icon">🎯</div>
+      <div class="slide-tag">The Framework</div>
+      <div class="slide-title">The <span>4 EQ</span> Skills</div>
+      <div class="slide-desc">Personal competence (self-awareness + self-management) and social competence (social awareness + relationship management) power every decision you make.</div>
+    </div>
+
+    <div class="onboarding-slide" data-slide="3">
+      <div class="slide-icon">✨</div>
+      <div class="slide-tag">The Impact</div>
+      <div class="slide-title">Better EQ = <span>Better Life</span></div>
+      <div class="slide-desc">Higher EQ means stronger friendships, lower anxiety, better relationships, and overall better quality of life. Measured, studied, proven.</div>
+    </div>
+
+    <div class="onboarding-slide" data-slide="4">
+      <div class="slide-icon" style="font-size:80px;animation:float 3s ease-in-out infinite;">
+        <svg width="100" height="110" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 8px 24px rgba(255,200,0,0.4))">
+          <ellipse cx="100" cy="145" rx="72" ry="62" fill="#FFD633"/>
+          <ellipse cx="100" cy="155" rx="48" ry="40" fill="#FFE680" opacity="0.6"/>
+          <circle cx="100" cy="72" r="48" fill="#FFD633"/>
+          <ellipse cx="82" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+          <ellipse cx="118" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+          <circle cx="85" cy="61" r="3" fill="white" opacity="0.9"/>
+          <circle cx="121" cy="61" r="3" fill="white" opacity="0.9"/>
+          <ellipse cx="100" cy="82" rx="16" ry="9" fill="#FF8C42"/>
+          <ellipse cx="100" cy="80" rx="14" ry="6" fill="#FFA55A"/>
+          <circle cx="72" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+          <circle cx="128" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+          <ellipse cx="38" cy="140" rx="22" ry="36" transform="rotate(-15 38 140)" fill="#F0C000"/>
+          <ellipse cx="162" cy="140" rx="22" ry="36" transform="rotate(15 162 140)" fill="#F0C000"/>
+          <ellipse cx="78" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+          <ellipse cx="122" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+          <path d="M88 86 Q100 94 112 86" stroke="#E07020" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="slide-tag">Your Journey</div>
+      <div class="slide-title">Meet Your <span>Duck</span></div>
+      <div class="slide-desc">Your duck learns, grows, and levels up with you. Customize it, take it to the Ponds, and build your emotional skills — one day at a time.</div>
+    </div>
+
+    <div class="onboarding-nav">
+      <div class="dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <button class="btn btn-primary" id="onboardingNext">Next →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MOOD CHECK-IN OVERLAY
+       ═══════════════════════════════════════ -->
+  <div class="mood-overlay hidden" id="moodOverlay">
+    <div class="mood-spacer"></div>
+    <div class="mood-duck">
+      <svg width="100" height="110" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="145" rx="72" ry="62" fill="#FFD633"/>
+        <ellipse cx="100" cy="155" rx="48" ry="40" fill="#FFE680" opacity="0.6"/>
+        <circle cx="100" cy="72" r="48" fill="#FFD633"/>
+        <ellipse cx="82" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+        <ellipse cx="118" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+        <circle cx="85" cy="61" r="3" fill="white" opacity="0.9"/>
+        <circle cx="121" cy="61" r="3" fill="white" opacity="0.9"/>
+        <ellipse cx="100" cy="82" rx="16" ry="9" fill="#FF8C42"/>
+        <ellipse cx="100" cy="80" rx="14" ry="6" fill="#FFA55A"/>
+        <circle cx="72" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+        <circle cx="128" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+        <ellipse cx="38" cy="140" rx="22" ry="36" transform="rotate(-15 38 140)" fill="#F0C000"/>
+        <ellipse cx="162" cy="140" rx="22" ry="36" transform="rotate(15 162 140)" fill="#F0C000"/>
+        <ellipse cx="78" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+        <ellipse cx="122" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+        <path d="M88 86 Q100 94 112 86" stroke="#E07020" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="mood-greeting">Welcome to DuckyEQ</div>
+    <div class="mood-title">How are you feeling?</div>
+    <div class="mood-subtitle">Tap a mood — your duck will swim to the right Pond</div>
+
+    <div class="mood-grid">
+      <button class="mood-btn" data-mood="great" data-emoji="😊" onclick="selectMood(this)">
+        <span class="emoji">😊</span>
+        <span class="mood-label">Great</span>
+      </button>
+      <button class="mood-btn" data-mood="calm" data-emoji="😌" onclick="selectMood(this)">
+        <span class="emoji">😌</span>
+        <span class="mood-label">Calm</span>
+      </button>
+      <button class="mood-btn" data-mood="happy" data-emoji="😄" onclick="selectMood(this)">
+        <span class="emoji">😄</span>
+        <span class="mood-label">Happy</span>
+      </button>
+      <button class="mood-btn" data-mood="anxious" data-emoji="😰" onclick="selectMood(this)">
+        <span class="emoji">😰</span>
+        <span class="mood-label">Anxious</span>
+      </button>
+      <button class="mood-btn" data-mood="frustrated" data-emoji="😤" onclick="selectMood(this)">
+        <span class="emoji">😤</span>
+        <span class="mood-label">Frustrated</span>
+      </button>
+      <button class="mood-btn" data-mood="sad" data-emoji="😢" onclick="selectMood(this)">
+        <span class="emoji">😢</span>
+        <span class="mood-label">Sad</span>
+      </button>
+    </div>
+
+    <div class="mood-why" id="moodWhy">
+      <label>Why are you feeling that way? (optional)</label>
+      <textarea placeholder="Tell your duck what's going on..."></textarea>
+      <button class="btn btn-primary" onclick="confirmMood()">Let's Go 🐥</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MAIN APP
+       ═══════════════════════════════════════ -->
+  <div class="app-shell" id="appShell">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <div class="app-logo">🐥 Ducky<span>EQ</span></div>
+      </div>
+      <div class="top-bar-right">
+        <div class="stat-chip"><span class="emoji">🔥</span> <span id="streakNum">12</span></div>
+        <div class="stat-chip"><span class="emoji">🪙</span> <span id="coinNum">340</span></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="app-content">
+
+      <!-- ═══════════ HOME TAB ═══════════ -->
+      <div class="tab-panel active" id="tabHome">
+        <div class="home-hero">
+          <div style="filter:drop-shadow(0 4px 12px rgba(255,200,0,0.3))">
+            <svg width="72" height="80" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="100" cy="145" rx="72" ry="62" fill="#FFD633"/>
+              <ellipse cx="100" cy="155" rx="48" ry="40" fill="#FFE680" opacity="0.6"/>
+              <circle cx="100" cy="72" r="48" fill="#FFD633"/>
+              <ellipse cx="82" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+              <ellipse cx="118" cy="64" rx="8" ry="9" fill="#1A1A2E"/>
+              <circle cx="85" cy="61" r="3" fill="white" opacity="0.9"/>
+              <circle cx="121" cy="61" r="3" fill="white" opacity="0.9"/>
+              <ellipse cx="100" cy="82" rx="16" ry="9" fill="#FF8C42"/>
+              <ellipse cx="100" cy="80" rx="14" ry="6" fill="#FFA55A"/>
+              <circle cx="72" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+              <circle cx="128" cy="78" r="10" fill="#FFB347" opacity="0.4"/>
+              <ellipse cx="38" cy="140" rx="22" ry="36" transform="rotate(-15 38 140)" fill="#F0C000"/>
+              <ellipse cx="162" cy="140" rx="22" ry="36" transform="rotate(15 162 140)" fill="#F0C000"/>
+              <ellipse cx="78" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+              <ellipse cx="122" cy="206" rx="18" ry="8" fill="#FF8C42"/>
+              <path d="M88 86 Q100 94 112 86" stroke="#E07020" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="greeting">Good morning, <span>friend</span>!</div>
+          <div class="sub">Your duck is swimming happily today</div>
+          <div class="current-mood-badge" id="moodBadge">
+            <span class="emoji" id="moodBadgeEmoji">😊</span>
+            <span class="text">Feeling: <span id="moodBadgeText">Great</span></span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">📚 Suggested Lesson</div>
+        </div>
+        <div class="lesson-card">
+          <div class="lc-tag">Self-Management · Level 8</div>
+          <div class="lc-title">The Amygdala Attack 🧠🔥</div>
+          <div class="lc-desc">Learn why your brain's fire alarm sometimes goes off before your smart brain can respond — and how to calm it down.</div>
+          <div class="lc-footer">
+            <div class="lc-reward">🪙 +35 coins</div>
+            <button class="btn btn-primary" onclick="openLesson('sm')">Start Lesson →</button>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:24px;">
+          <div class="section-title">⚡ Quick Actions</div>
+        </div>
+        <div class="quick-actions">
+          <div class="quick-card" onclick="openBreathing()">
+            <div class="qc-icon">🌬️</div>
+            <div class="qc-label">Breathe</div>
+          </div>
+          <div class="quick-card" onclick="switchTab('ponds')">
+            <div class="qc-icon">🌊</div>
+            <div class="qc-label">Visit Ponds</div>
+          </div>
+          <div class="quick-card" onclick="switchTab('shop')">
+            <div class="qc-icon">🛒</div>
+            <div class="qc-label">Duck Shop</div>
+          </div>
+          <div class="quick-card" onclick="switchTab('learn')">
+            <div class="qc-icon">🧠</div>
+            <div class="qc-label">All Pillars</div>
+          </div>
+        </div>
+
+        <div class="xp-bar-section">
+          <div class="xp-header">
+            <span class="xp-label">⭐ Level 12 — Empathy Explorer</span>
+            <span class="xp-label">650 / 1000 XP</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" style="width:65%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ LEARN TAB ═══════════ -->
+      <div class="tab-panel" id="tabLearn">
+        <div class="learn-header">
+          <div class="lh-title">📚 Your Skill Trees</div>
+          <div class="lh-sub">Tap a pillar to start today's lesson</div>
+        </div>
+
+        <div class="pillar-card" data-pillar="sa" onclick="openLesson('sa')">
+          <div class="pillar-icon">🪞</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Self-Awareness</div>
+            <div class="pillar-level">Knowing yourself, liking yourself</div>
+            <div class="pillar-bar"><div class="pillar-fill" style="width:70%"></div></div>
+            <div class="pillar-available">✅ Lesson available</div>
+          </div>
+          <div class="pillar-status"><div class="level-num">14</div><div class="level-label">Level</div></div>
+        </div>
+
+        <div class="pillar-card" data-pillar="sm" onclick="openLesson('sm')">
+          <div class="pillar-icon">🎯</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Self-Management</div>
+            <div class="pillar-level">Controlling your reactions</div>
+            <div class="pillar-bar"><div class="pillar-fill" style="width:30%"></div></div>
+            <div class="pillar-available">✅ Lesson available</div>
+          </div>
+          <div class="pillar-status"><div class="level-num">8</div><div class="level-label">Level</div></div>
+        </div>
+
+        <div class="pillar-card" data-pillar="so" onclick="openLesson('so')">
+          <div class="pillar-icon">👁️</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Social Awareness</div>
+            <div class="pillar-level">Understanding others deeply</div>
+            <div class="pillar-bar"><div class="pillar-fill" style="width:55%"></div></div>
+            <div class="pillar-cooldown">⏳ Next lesson in 14h</div>
+          </div>
+          <div class="pillar-status"><div class="level-num">11</div><div class="level-label">Level</div></div>
+        </div>
+
+        <div class="pillar-card" data-pillar="rs" onclick="openLesson('rs')">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Relationship Skills</div>
+            <div class="pillar-level">Being safe, kind, respectful</div>
+            <div class="pillar-bar"><div class="pillar-fill" style="width:40%"></div></div>
+            <div class="pillar-available">✅ Lesson available</div>
+          </div>
+          <div class="pillar-status"><div class="level-num">9</div><div class="level-label">Level</div></div>
+        </div>
+
+        <div class="pillar-card" data-pillar="rd" onclick="openLesson('rd')">
+          <div class="pillar-icon">⚖️</div>
+          <div class="pillar-info">
+            <div class="pillar-name">Decision-Making</div>
+            <div class="pillar-level">Where all four skills converge</div>
+            <div class="pillar-bar"><div class="pillar-fill" style="width:20%"></div></div>
+            <div class="pillar-available">✅ Lesson available</div>
+          </div>
+          <div class="pillar-status"><div class="level-num">5</div><div class="level-label">Level</div></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ PONDS TAB ═══════════ -->
+      <div class="tab-panel" id="tabPonds">
+        <div class="ponds-header">
+          <div class="ph-title">🌊 The Ponds</div>
+          <div class="ph-sub">See how everyone is feeling right now</div>
+        </div>
+
+        <div class="pond-tabs">
+          <button class="pond-tab active" onclick="switchPondTab(this, 'global')">🌍 Global</button>
+          <button class="pond-tab" onclick="switchPondTab(this, 'friends')">💛 Friends</button>
+          <button class="pond-tab" onclick="switchPondTab(this, 'search')">🔍 Search</button>
+        </div>
+
+        <div id="pondGlobal">
+          <div class="pond-mood-row">
+            <button class="pond-mood-chip active" onclick="selectPondMood(this)">
+              <span class="chip-emoji">😊</span> Great <span class="chip-count">12</span>
+            </button>
+            <button class="pond-mood-chip" onclick="selectPondMood(this)">
+              <span class="chip-emoji">😌</span> Calm <span class="chip-count">8</span>
+            </button>
+            <button class="pond-mood-chip" onclick="selectPondMood(this)">
+              <span class="chip-emoji">😄</span> Happy <span class="chip-count">6</span>
+            </button>
+            <button class="pond-mood-chip" onclick="selectPondMood(this)">
+              <span class="chip-emoji">😰</span> Anxious <span class="chip-count">4</span>
+            </button>
+            <button class="pond-mood-chip" onclick="selectPondMood(this)">
+              <span class="chip-emoji">😢</span> Sad <span class="chip-count">3</span>
+            </button>
+          </div>
+          <div class="pond-scene" id="pondScene"></div>
+        </div>
+
+        <div id="pondFriends" style="display:none">
+          <div class="friends-list">
+            <div class="friend-row">
+              <div class="fr-emoji">🐥</div>
+              <div class="fr-info"><div class="fr-name">QuackyMaya</div><div class="fr-mood">Feeling calm — "Just did yoga"</div></div>
+              <div class="fr-pond">😌 Calm</div>
+            </div>
+            <div class="friend-row">
+              <div class="fr-emoji">🐤</div>
+              <div class="fr-info"><div class="fr-name">DuckAlex_99</div><div class="fr-mood">In the anxious pond</div></div>
+              <div class="fr-pond">😰 Anxious</div>
+            </div>
+            <div class="friend-row">
+              <div class="fr-emoji">🦆</div>
+              <div class="fr-info"><div class="fr-name">SamTheQuack</div><div class="fr-mood">Feeling great today!</div></div>
+              <div class="fr-pond">😊 Great</div>
+            </div>
+            <div class="friend-row">
+              <div class="fr-emoji">🐥</div>
+              <div class="fr-info"><div class="fr-name">WaddleJess</div><div class="fr-mood">Big exam stress</div></div>
+              <div class="fr-pond">😰 Anxious</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pondSearch" style="display:none;">
+          <div style="margin-top:16px;text-align:center;">
+            <input type="text" class="search-input" placeholder="Search for a duck by username...">
+            <div style="margin-top:24px;color:var(--gray-400);font-size:14px;">🔍 Find friends by username or invite code</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ SHOP TAB ═══════════ -->
+      <div class="tab-panel" id="tabShop">
+        <div class="shop-header">
+          <div class="sh-title">🛒 Duck Shop</div>
+          <div class="sh-sub">Spend Quack Coins to customize your duck!</div>
+        </div>
+
+        <div class="shop-duck-preview">
+          <div class="sdp-duck">🐥<span class="sdp-hat" id="shopHat"></span></div>
+          <div class="sdp-level">⭐ Level 12</div>
+          <div class="sdp-coins">🪙 <span id="shopCoins">340</span> Quack Coins</div>
+        </div>
+
+        <div class="shop-cats">
+          <button class="shop-cat active" onclick="switchShopCat(this,'hats')">🎩 Hats</button>
+          <button class="shop-cat" onclick="switchShopCat(this,'colors')">🎨 Colors</button>
+          <button class="shop-cat" onclick="switchShopCat(this,'glows')">✨ Glows</button>
+          <button class="shop-cat" onclick="switchShopCat(this,'accessories')">🎀 Accessories</button>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+
+      <!-- ═══════════ PROFILE TAB ═══════════ -->
+      <div class="tab-panel" id="tabProfile">
+        <div class="profile-header">
+          <div class="profile-duck">🐥</div>
+          <div class="profile-name">QuackMaster_D</div>
+          <div class="profile-tag">Empathy Explorer · Level 12</div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat"><div class="ps-num">12</div><div class="ps-label">Day Streak</div></div>
+          <div class="profile-stat"><div class="ps-num">47</div><div class="ps-label">Lessons Done</div></div>
+          <div class="profile-stat"><div class="ps-num">340</div><div class="ps-label">Quack Coins</div></div>
+        </div>
+
+        <div class="profile-section">
+          <div class="section-title">📊 Pillar Levels</div>
+          <div class="pillar-levels">
+            <div class="pl-row"><span class="pl-emoji">🪞</span><span class="pl-name">Self-Awareness</span><div class="pl-bar"><div class="pl-fill" style="width:70%;background:var(--yellow-500)"></div></div><span class="pl-lvl">14</span></div>
+            <div class="pl-row"><span class="pl-emoji">🎯</span><span class="pl-name">Self-Management</span><div class="pl-bar"><div class="pl-fill" style="width:40%;background:var(--blue-500)"></div></div><span class="pl-lvl">8</span></div>
+            <div class="pl-row"><span class="pl-emoji">👁️</span><span class="pl-name">Social Awareness</span><div class="pl-bar"><div class="pl-fill" style="width:55%;background:var(--green-500)"></div></div><span class="pl-lvl">11</span></div>
+            <div class="pl-row"><span class="pl-emoji">🤝</span><span class="pl-name">Relationship Skills</span><div class="pl-bar"><div class="pl-fill" style="width:45%;background:var(--purple-400)"></div></div><span class="pl-lvl">9</span></div>
+            <div class="pl-row"><span class="pl-emoji">⚖️</span><span class="pl-name">Decision-Making</span><div class="pl-bar"><div class="pl-fill" style="width:25%;background:var(--orange-400)"></div></div><span class="pl-lvl">5</span></div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="section-title">🏆 Achievements</div>
+          <div class="badge-row">
+            <div class="badge-item"><span class="emoji">💛</span> Empathy Explorer</div>
+            <div class="badge-item"><span class="emoji">🔥</span> 7-Day Streak</div>
+            <div class="badge-item"><span class="emoji">🌬️</span> Breath Master</div>
+            <div class="badge-item"><span class="emoji">🤝</span> Pond Helper</div>
+            <div class="badge-item"><span class="emoji">🧠</span> Brain Scientist</div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="section-title">📈 Mood Journey</div>
+          <div class="mood-chart">
+            <div class="mood-bars">
+              <div class="mood-bar-col"><div class="bar" style="background:var(--yellow-400);height:60px;"></div><span class="day-label">Mon</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--blue-300);height:75px;"></div><span class="day-label">Tue</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--yellow-500);height:90px;"></div><span class="day-label">Wed</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--blue-400);height:50px;"></div><span class="day-label">Thu</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--orange-400);height:40px;"></div><span class="day-label">Fri</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--yellow-400);height:85px;"></div><span class="day-label">Sat</span></div>
+              <div class="mood-bar-col"><div class="bar" style="background:var(--yellow-500);height:95px;"></div><span class="day-label">Sun</span></div>
+            </div>
+            <div class="chart-note">Your mood trend this week — mostly great! 🎉</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /app-content -->
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+      <button class="nav-btn" onclick="switchTab('learn')"><span class="nav-icon">📚</span><span class="nav-label">Learn</span></button>
+      <button class="nav-btn" onclick="switchTab('ponds')"><span class="nav-icon">🌊</span><span class="nav-label">Ponds</span></button>
+      <button class="nav-btn" onclick="switchTab('shop')"><span class="nav-icon">🛒</span><span class="nav-label">Shop</span></button>
+      <button class="nav-btn" onclick="switchTab('profile')"><span class="nav-icon">🐥</span><span class="nav-label">Profile</span></button>
+    </div>
+
+  </div><!-- /app-shell -->
+
+</div><!-- /phone-frame -->
+
+<!-- ═══════════ LESSON MODAL ═══════════ -->
+<div class="lesson-modal" id="lessonModal">
+  <div class="lm-backdrop" onclick="closeLesson()"></div>
+  <div class="lm-sheet">
+    <div class="lm-handle"></div>
+    <div id="lessonContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════ BREATHING MODAL ═══════════ -->
+<div class="breathe-modal" id="breatheModal">
+  <div class="breathe-box">
+    <div class="breathe-circle" id="breatheCircle">🌬️</div>
+    <div class="breathe-instruction" id="breatheInstruction">Get Ready</div>
+    <div class="breathe-count" id="breatheCount"></div>
+    <button class="btn btn-primary" id="breatheStart" onclick="startBreathing()">Begin</button>
+    <br>
+    <button class="breathe-close" onclick="closeBreathing()">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
